@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Informazione Fondamentale AI - Sistema di intelligenza artificiale per notizie finanziarie e macroeconomiche in tempo reale. Valior Capital.">
+    <meta name="keywords" content="AI news, notizie finanziarie, analisi macroeconomica, trading news, market moving events">
+    <meta name="author" content="Valior Capital">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Informazione Fondamentale AI | Valior Capital</title>
+
+    <style>
+        /* Page specific styles */
+        .page-hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-background) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--color-accent-light);
+            margin-bottom: 1.5rem;
+        }
+        .page-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        .page-title .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: var(--color-background);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-accent-light);
+        }
+        .feature-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-white);
+            margin-bottom: 0.75rem;
+        }
+        .feature-card p {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* How it Works */
+        .how-section {
+            padding: 100px 0;
+            background: var(--color-surface);
+        }
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .how-step {
+            text-align: center;
+            padding: 2rem;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 0 auto 1.5rem;
+        }
+        .how-step h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-white);
+            margin-bottom: 0.75rem;
+        }
+        .how-step p {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* AI Demo Section */
+        .demo-section {
+            padding: 100px 0;
+            background: var(--color-background);
+        }
+        .demo-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .demo-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .demo-header {
+            background: var(--color-primary);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .demo-header .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .demo-header .dot.red { background: #ff5f56; }
+        .demo-header .dot.yellow { background: #ffbd2e; }
+        .demo-header .dot.green { background: #27c93f; }
+        .demo-header span {
+            margin-left: auto;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+        .demo-content {
+            padding: 2rem;
+        }
+        .news-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-time {
+            font-size: 0.8rem;
+            color: var(--color-accent-light);
+            white-space: nowrap;
+            min-width: 60px;
+        }
+        .news-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        .news-badge.high { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .news-badge.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .news-badge.low { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .news-text {
+            font-size: 0.95rem;
+            color: var(--color-white);
+            line-height: 1.5;
+        }
+        .news-source {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            text-align: center;
+        }
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-white);
+            margin-bottom: 1rem;
+        }
+        .cta-text {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: var(--color-accent-light);
+        }
+        .back-link svg {
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <span class="logo-v">V</span>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text">VALIOR</span>
+                    <span class="logo-subtext">CAPITAL</span>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html#chi-siamo" class="nav-link">Chi Siamo</a></li>
+                    <li><a href="index.html#servizi" class="nav-link">Servizi</a></li>
+                    <li><a href="finanza-matematica.html" class="nav-link">Finanza Matematica</a></li>
+                    <li><a href="index.html#team" class="nav-link">Team</a></li>
+                    <li><a href="index.html#contatti" class="nav-link">Contatti</a></li>
+                </ul>
+            </nav>
+            <a href="index.html#contatti" class="btn btn-primary header-cta">Contattaci</a>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== PAGE HERO ========== -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <a href="index.html#servizi" class="back-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Torna ai Servizi
+                </a>
+                <div class="page-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                    Powered by AI
+                </div>
+                <h1 class="page-title">
+                    Informazione Fondamentale <span class="highlight">AI</span>
+                </h1>
+                <p class="page-subtitle">
+                    Sistema di intelligenza artificiale che analizza, filtra e invia in tempo reale le notizie
+                    più importanti in ambito finanziario e macroeconomico. Mai più un evento market-moving perso.
+                </p>
+                <a href="#contatti" class="btn btn-primary btn-lg">Richiedi Accesso</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Funzionalita</span>
+                <h2 class="section-title">
+                    Cosa Fa la Nostra <span class="text-gradient">AI</span>
+                </h2>
+                <p class="section-subtitle">
+                    Un sistema intelligente che lavora 24/7 per tenerti sempre informato sugli eventi che muovono i mercati.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Alert in Tempo Reale</h3>
+                    <p>Notifiche istantanee su Telegram per ogni evento market-moving. Non perdere mai un'opportunita di trading.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                        </svg>
+                    </div>
+                    <h3>Filtering Intelligente</h3>
+                    <p>L'AI filtra migliaia di notizie e seleziona solo quelle rilevanti per i mercati finanziari, eliminando il rumore.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Analisi Macroeconomica</h3>
+                    <p>Dati economici, decisioni delle banche centrali, NFP, inflazione, PIL - tutto analizzato e contestualizzato.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Calendar Economico Smart</h3>
+                    <p>Eventi programmati con valutazione dell'impatto atteso. Preparati in anticipo agli eventi piu importanti.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </div>
+                    <h3>Copertura Globale</h3>
+                    <p>Monitoriamo fonti da tutto il mondo: USA, Europa, Asia. Notizie tradotte e sintetizzate in italiano.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Impatto sui Mercati</h3>
+                    <p>Ogni notizia viene classificata per livello di impatto: alto, medio, basso. Concentrati su cio che conta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Come Funziona</span>
+                <h2 class="section-title">
+                    Sempre <span class="text-gradient">Informato</span>
+                </h2>
+            </div>
+
+            <div class="how-grid">
+                <div class="how-step">
+                    <div class="step-number">1</div>
+                    <h3>Raccolta Dati</h3>
+                    <p>L'AI monitora in tempo reale centinaia di fonti: agenzie di stampa, banche centrali, istituzioni economiche.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-number">2</div>
+                    <h3>Analisi e Filtering</h3>
+                    <p>Algoritmi NLP analizzano e filtrano le notizie, identificando solo quelle rilevanti per i mercati finanziari.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-number">3</div>
+                    <h3>Classificazione</h3>
+                    <p>Ogni notizia viene classificata per asset class, livello di impatto e urgenza. Tutto organizzato per te.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-number">4</div>
+                    <h3>Notifica Istantanea</h3>
+                    <p>Ricevi l'alert su Telegram in pochi secondi. Sei sempre il primo a sapere cosa sta succedendo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DEMO ========== -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Preview</span>
+                <h2 class="section-title">
+                    Esempio di <span class="text-gradient">Alert</span>
+                </h2>
+                <p class="section-subtitle">
+                    Ecco come appaiono le notifiche che riceverai sul tuo Telegram.
+                </p>
+            </div>
+
+            <div class="demo-container">
+                <div class="demo-box">
+                    <div class="demo-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span>Valior Capital - News AI</span>
+                    </div>
+                    <div class="demo-content">
+                        <div class="news-item">
+                            <div class="news-time">14:32</div>
+                            <div class="news-body">
+                                <span class="news-badge high">Alto Impatto</span>
+                                <div class="news-text">
+                                    <strong>FED - Powell:</strong> "Potremmo dover alzare ulteriormente i tassi se l'inflazione non rallenta come previsto"
+                                </div>
+                                <div class="news-source">Reuters | USD, Indici US</div>
+                            </div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-time">14:15</div>
+                            <div class="news-body">
+                                <span class="news-badge high">Alto Impatto</span>
+                                <div class="news-text">
+                                    <strong>US CPI:</strong> Inflazione USA Dicembre +3.4% YoY vs +3.2% atteso. Core CPI +3.9% vs +3.8%
+                                </div>
+                                <div class="news-source">BLS | USD, Gold, Bonds</div>
+                            </div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-time">11:45</div>
+                            <div class="news-body">
+                                <span class="news-badge medium">Medio Impatto</span>
+                                <div class="news-text">
+                                    <strong>ECB - Lagarde:</strong> "I tassi rimarranno elevati finche necessario per riportare l'inflazione al 2%"
+                                </div>
+                                <div class="news-source">ECB | EUR, Bund</div>
+                            </div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-time">09:30</div>
+                            <div class="news-body">
+                                <span class="news-badge low">Basso Impatto</span>
+                                <div class="news-text">
+                                    <strong>Germania IFO:</strong> Indice clima economico 87.3 vs 86.8 atteso. Lieve miglioramento del sentiment.
+                                </div>
+                                <div class="news-source">IFO Institute | EUR, DAX</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="cta-section" id="contatti">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Pronto a Non Perdere Piu Nulla?</h2>
+                <p class="cta-text">
+                    Richiedi l'accesso al servizio di Informazione Fondamentale AI.
+                    Ti contatteremo per illustrarti i piani disponibili.
+                </p>
+                <a href="index.html#contatti" class="btn btn-primary btn-lg">Richiedi Informazioni</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">
+                        <div class="logo-icon">
+                            <span class="logo-v">V</span>
+                        </div>
+                        <span class="logo-text">VALIOR CAPITAL</span>
+                    </a>
+                </div>
+                <p class="copyright">
+                    &copy; 2024 Valior Capital SLP. Tutti i diritti riservati.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

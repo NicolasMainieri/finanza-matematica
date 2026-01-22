@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sala Segnali Telegram VIP - 80% Win Rate certificato da oltre un anno. Segnali di trading professionali in tempo reale. Valior Capital.">
+    <meta name="keywords" content="segnali trading, telegram trading, forex signals, win rate, copy trading">
+    <meta name="author" content="Valior Capital">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Sala Segnali Telegram | 80% Win Rate | Valior Capital</title>
+
+    <style>
+        /* Page specific styles */
+        .page-hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-background) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #22c55e;
+            margin-bottom: 1.5rem;
+        }
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        .page-title .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        /* Stats Hero */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-value {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Track Record Section */
+        .track-record-section {
+            padding: 100px 0;
+            background: var(--color-background);
+        }
+        .track-record-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .track-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+        .track-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .track-card h3 svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-accent-light);
+        }
+        .month-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .month-row:last-child {
+            border-bottom: none;
+        }
+        .month-name {
+            color: var(--color-text-muted);
+        }
+        .month-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .month-wr {
+            font-weight: 600;
+            color: #22c55e;
+        }
+        .month-pips {
+            color: var(--color-white);
+        }
+        .month-pips.negative {
+            color: #ef4444;
+        }
+
+        /* Signal Example */
+        .signal-section {
+            padding: 100px 0;
+            background: var(--color-surface);
+        }
+        .signal-container {
+            max-width: 500px;
+            margin: 3rem auto 0;
+        }
+        .signal-card {
+            background: var(--color-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .signal-header {
+            background: linear-gradient(135deg, #0088cc 0%, #229ED9 100%);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .signal-header svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+        .signal-header span {
+            font-weight: 600;
+            color: white;
+        }
+        .signal-body {
+            padding: 1.5rem;
+        }
+        .signal-pair {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .pair-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+        .pair-direction {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .pair-direction.buy {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        .pair-direction.sell {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        .signal-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .level-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--color-surface);
+            border-radius: var(--radius-sm);
+        }
+        .level-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+        .level-value {
+            font-weight: 600;
+            color: var(--color-white);
+        }
+        .level-value.entry { color: var(--color-accent-light); }
+        .level-value.sl { color: #ef4444; }
+        .level-value.tp { color: #22c55e; }
+        .signal-rr {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+        .signal-rr span {
+            color: var(--color-accent-light);
+            font-weight: 600;
+        }
+
+        /* Why Us */
+        .why-section {
+            padding: 100px 0;
+            background: var(--color-background);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .why-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+        }
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+        }
+        .why-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--color-accent-light);
+        }
+        .why-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-white);
+            margin-bottom: 0.75rem;
+        }
+        .why-card p {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            text-align: center;
+        }
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-white);
+            margin-bottom: 1rem;
+        }
+        .cta-text {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: var(--color-accent-light);
+        }
+        .back-link svg {
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <span class="logo-v">V</span>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text">VALIOR</span>
+                    <span class="logo-subtext">CAPITAL</span>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html#chi-siamo" class="nav-link">Chi Siamo</a></li>
+                    <li><a href="index.html#servizi" class="nav-link">Servizi</a></li>
+                    <li><a href="finanza-matematica.html" class="nav-link">Finanza Matematica</a></li>
+                    <li><a href="index.html#team" class="nav-link">Team</a></li>
+                    <li><a href="index.html#contatti" class="nav-link">Contatti</a></li>
+                </ul>
+            </nav>
+            <a href="index.html#contatti" class="btn btn-primary header-cta">Contattaci</a>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== PAGE HERO ========== -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <a href="index.html#servizi" class="back-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Torna ai Servizi
+                </a>
+                <div class="page-badge">
+                    80%+ Win Rate Verificato
+                </div>
+                <h1 class="page-title">
+                    Sala Segnali <span class="highlight">Telegram VIP</span>
+                </h1>
+                <p class="page-subtitle">
+                    Segnali di trading professionali in tempo reale con oltre 80% di Win Rate
+                    certificato da piu di un anno. Entry, Stop Loss e Take Profit precisi per ogni operazione.
+                </p>
+                <a href="#contatti" class="btn btn-primary btn-lg">Unisciti alla Sala</a>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">80%+</div>
+                        <div class="hero-stat-label">Win Rate</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">12+</div>
+                        <div class="hero-stat-label">Mesi Track Record</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">500+</div>
+                        <div class="hero-stat-label">Segnali Inviati</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">24/5</div>
+                        <div class="hero-stat-label">Operativita</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRACK RECORD ========== -->
+    <section class="track-record-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Track Record</span>
+                <h2 class="section-title">
+                    Risultati <span class="text-gradient">Verificati</span>
+                </h2>
+                <p class="section-subtitle">
+                    Trasparenza totale sui nostri risultati. Ogni segnale e tracciato e i risultati sono pubblici.
+                </p>
+            </div>
+
+            <div class="track-record-grid">
+                <div class="track-card">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        2024 - Ultimi 6 Mesi
+                    </h3>
+                    <div class="month-row">
+                        <span class="month-name">Dicembre</span>
+                        <div class="month-stats">
+                            <span class="month-wr">82% WR</span>
+                            <span class="month-pips">+485 pips</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Novembre</span>
+                        <div class="month-stats">
+                            <span class="month-wr">79% WR</span>
+                            <span class="month-pips">+412 pips</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Ottobre</span>
+                        <div class="month-stats">
+                            <span class="month-wr">84% WR</span>
+                            <span class="month-pips">+567 pips</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Settembre</span>
+                        <div class="month-stats">
+                            <span class="month-wr">78% WR</span>
+                            <span class="month-pips">+389 pips</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Agosto</span>
+                        <div class="month-stats">
+                            <span class="month-wr">81% WR</span>
+                            <span class="month-pips">+445 pips</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Luglio</span>
+                        <div class="month-stats">
+                            <span class="month-wr">83% WR</span>
+                            <span class="month-pips">+521 pips</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="track-card">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        Statistiche Globali
+                    </h3>
+                    <div class="month-row">
+                        <span class="month-name">Win Rate Medio</span>
+                        <div class="month-stats">
+                            <span class="month-wr">81.2%</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Segnali Totali</span>
+                        <div class="month-stats">
+                            <span class="month-pips">547</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Segnali Vincenti</span>
+                        <div class="month-stats">
+                            <span class="month-pips">444</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Pips Totali</span>
+                        <div class="month-stats">
+                            <span class="month-pips">+5,847</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Media Pips/Trade</span>
+                        <div class="month-stats">
+                            <span class="month-pips">+10.7</span>
+                        </div>
+                    </div>
+                    <div class="month-row">
+                        <span class="month-name">Risk/Reward Medio</span>
+                        <div class="month-stats">
+                            <span class="month-pips">1:2.1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SIGNAL EXAMPLE ========== -->
+    <section class="signal-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Come Funziona</span>
+                <h2 class="section-title">
+                    Esempio di <span class="text-gradient">Segnale</span>
+                </h2>
+                <p class="section-subtitle">
+                    Ecco come appaiono i nostri segnali su Telegram. Chiari, precisi, completi.
+                </p>
+            </div>
+
+            <div class="signal-container">
+                <div class="signal-card">
+                    <div class="signal-header">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span>Valior Capital - Sala Segnali VIP</span>
+                    </div>
+                    <div class="signal-body">
+                        <div class="signal-pair">
+                            <span class="pair-name">EUR/USD</span>
+                            <span class="pair-direction buy">BUY</span>
+                        </div>
+                        <div class="signal-levels">
+                            <div class="level-item">
+                                <div class="level-label">Entry</div>
+                                <div class="level-value entry">1.0850</div>
+                            </div>
+                            <div class="level-item">
+                                <div class="level-label">Stop Loss</div>
+                                <div class="level-value sl">1.0820</div>
+                            </div>
+                            <div class="level-item">
+                                <div class="level-label">Take Profit</div>
+                                <div class="level-value tp">1.0920</div>
+                            </div>
+                        </div>
+                        <div class="signal-rr">
+                            Risk/Reward: <span>1:2.3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY US ========== -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Perche Sceglierci</span>
+                <h2 class="section-title">
+                    I Nostri <span class="text-gradient">Vantaggi</span>
+                </h2>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Track Record Pubblico</h3>
+                    <p>Tutti i nostri segnali sono tracciati e i risultati sono pubblicamente verificabili. Nessun numero gonfiato.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Segnali Real-Time</h3>
+                    <p>Ricevi i segnali in tempo reale direttamente su Telegram. Notifiche istantanee per non perdere nessuna opportunita.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Risk Management</h3>
+                    <p>Ogni segnale include SL e TP precisi. Gestiamo il rischio in modo scientifico con R:R sempre favorevole.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Community VIP</h3>
+                    <p>Accesso alla community esclusiva di trader. Discussioni, analisi di mercato e supporto tra membri.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3>Analisi Giornaliere</h3>
+                    <p>Oltre ai segnali, ricevi analisi di mercato quotidiane per comprendere il contesto e migliorare le tue competenze.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Supporto Dedicato</h3>
+                    <p>Hai domande? Il nostro team e sempre disponibile per aiutarti e rispondere a qualsiasi dubbio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="cta-section" id="contatti">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Pronto a Unirti alla Sala Segnali?</h2>
+                <p class="cta-text">
+                    Richiedi l'accesso alla Sala Segnali VIP e inizia a ricevere
+                    segnali di trading professionali con 80%+ Win Rate.
+                </p>
+                <a href="index.html#contatti" class="btn btn-primary btn-lg">Richiedi Accesso</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">
+                        <div class="logo-icon">
+                            <span class="logo-v">V</span>
+                        </div>
+                        <span class="logo-text">VALIOR CAPITAL</span>
+                    </a>
+                </div>
+                <p class="copyright">
+                    &copy; 2024 Valior Capital SLP. Tutti i diritti riservati.
+                </p>
+                <p class="disclaimer" style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 1rem; max-width: 800px;">
+                    Disclaimer: I risultati passati non sono indicativi di performance future. Il trading comporta rischi significativi e potresti perdere tutto il capitale investito.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
