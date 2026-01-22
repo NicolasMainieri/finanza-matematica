@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finanza Matematica - Software di trading algoritmico professionale di Valior Capital. Strategia certificata con oltre 200M in gestione.">
+    <meta name="keywords" content="trading algoritmico, forex, software trading, trading automatico, fintech, investimenti, Valior Capital">
+    <meta name="author" content="Valior Capital - Finanza Matematica">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Finanza Matematica - Trading Algoritmico | Valior Capital">
+    <meta property="og:description" content="La Matematica Non Mente. I Mercati Nemmeno. Strategia algoritmica certificata con oltre 200M in gestione.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://valiorcapital.com/finanza-matematica">
+    <meta property="og:image" content="assets/images/fm-og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="finanza-matematica.css">
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Finanza Matematica",
+        "description": "Software di trading algoritmico professionale",
+        "brand": {
+            "@type": "Brand",
+            "name": "Valior Capital"
+        },
+        "url": "https://valiorcapital.com/finanza-matematica"
+    }
+    </script>
+
+    <title>Finanza Matematica | Trading Algoritmico | Valior Capital</title>
+
+    <style>
+        /* Override header for Valior branding */
+        .header-valior {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .header-valior.scrolled {
+            background: rgba(10, 15, 28, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .header-valior .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .header-valior .logo-valior {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .header-valior .logo-icon-v {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #FFD700 100%);
+            border-radius: 4px;
+        }
+        .header-valior .logo-v {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0A0F1C;
+        }
+        .header-valior .logo-text-wrapper {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .header-valior .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .header-valior .logo-subtext {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: #D4AF37;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .header-valior .nav-valior {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .header-valior .nav-link-v {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #8B949E;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .header-valior .nav-link-v:hover {
+            color: #fff;
+        }
+        .header-valior .nav-link-v.active {
+            color: #D4AF37;
+        }
+        .header-valior .btn-header {
+            padding: 0.65rem 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #FFD700 100%);
+            color: #0A0F1C;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .header-valior .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(184, 134, 11, 0.3);
+        }
+        .header-valior .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .header-valior .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            transition: all 0.3s;
+        }
+        @media (max-width: 900px) {
+            .header-valior .nav-valior { display: none; }
+            .header-valior .btn-header { display: none; }
+            .header-valior .mobile-toggle { display: flex; }
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-bar {
+            background: #0D1117;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 0.75rem 0;
+            margin-top: 80px;
+        }
+        .breadcrumb-bar .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #8B949E;
+        }
+        .breadcrumb a {
+            color: #D4AF37;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #fff;
+        }
+        .breadcrumb svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Override hero to account for Valior header */
+        .hero {
+            margin-top: 0 !important;
+            padding-top: 80px !important;
+        }
+
+        /* Footer override with Valior branding */
+        .footer-valior {
+            background: #0A0F1C;
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-valior .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .footer-valior .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .footer-valior .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .footer-valior .footer-logo-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #FFD700 100%);
+            border-radius: 4px;
+        }
+        .footer-valior .footer-logo-v {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0A0F1C;
+        }
+        .footer-valior .footer-text {
+            font-size: 0.85rem;
+            color: #8B949E;
+        }
+        .footer-valior .footer-text a {
+            color: #D4AF37;
+            text-decoration: none;
+        }
+        .footer-valior .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-valior .footer-links a {
+            font-size: 0.85rem;
+            color: #8B949E;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-valior .footer-links a:hover {
+            color: #D4AF37;
+        }
+        @media (max-width: 768px) {
+            .footer-valior .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-valior .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== VALIOR CAPITAL HEADER ========== -->
+    <header class="header-valior" id="header-valior">
+        <div class="header-container">
+            <a href="index.html" class="logo-valior">
+                <div class="logo-icon-v">
+                    <span class="logo-v">V</span>
+                </div>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text">VALIOR</span>
+                    <span class="logo-subtext">CAPITAL</span>
+                </div>
+            </a>
+            <nav class="nav-valior">
+                <a href="index.html" class="nav-link-v">Home</a>
+                <a href="index.html#chi-siamo" class="nav-link-v">Chi Siamo</a>
+                <a href="index.html#servizi" class="nav-link-v">Servizi</a>
+                <a href="finanza-matematica.html" class="nav-link-v active">Finanza Matematica</a>
+                <a href="index.html#team" class="nav-link-v">Team</a>
+                <a href="index.html#contatti" class="nav-link-v">Contatti</a>
+            </nav>
+            <a href="#contatti" class="btn-header">Prenota Consulenza</a>
+            <button class="mobile-toggle" id="mobile-toggle-v">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== BREADCRUMB ========== -->
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Valior Capital</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+                <span>Finanza Matematica</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-headline animate-fade-up">
+                        La Matematica Non Mente.<br>
+                        <span class="text-gold">I Mercati Nemmeno.</span>
+                    </h1>
+                    <p class="hero-subheadline animate-fade-up delay-1">
+                        Strategia algoritmica certificata con oltre <strong>€200M in gestione</strong>.
+                        Ora disponibile per il tuo capitale.
+                    </p>
+                    <div class="hero-cta animate-fade-up delay-2">
+                        <a href="#come-funziona" class="btn btn-primary btn-lg">Scopri Come Funziona</a>
+                        <a href="#contatti" class="btn btn-secondary btn-lg">Prenota Consulenza Gratuita</a>
+                    </div>
+                    <div class="trust-badges animate-fade-up delay-3">
+                        <div class="trust-badge">
+                            <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Audit Certificato</span>
+                        </div>
+                        <div class="trust-badge">
+                            <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>+200M Gestiti</span>
+                        </div>
+                        <div class="trust-badge">
+                            <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span>Strategia Istituzionale</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-video animate-fade-left delay-2">
+                    <div class="video-wrapper">
+                        <div class="video-placeholder" id="video-placeholder">
+                            <div class="play-button">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <span class="video-text">Guarda la Presentazione</span>
+                        </div>
+                        <iframe class="video-iframe hidden" id="hero-video" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Scorri per scoprire</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ========== PROBLEMA/AGITAZIONE ========== -->
+    <section class="problem-section" id="problema">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-up">
+                    Stanco di <span class="text-gold">Promesse Vuote</span> nel Trading?
+                </h2>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card animate-fade-up delay-1">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3>Corsi Che Non Funzionano</h3>
+                    <p>Hai speso migliaia di euro in formazione che prometteva risultati straordinari, ma alla fine ti sei ritrovato con le stesse perdite di prima.</p>
+                </div>
+                <div class="problem-card animate-fade-up delay-2">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Segnali Che Arrivano Tardi</h3>
+                    <p>I "segnali esclusivi" arrivano sempre quando il movimento è già partito. Ti ritrovi a comprare sui massimi e vendere sui minimi.</p>
+                </div>
+                <div class="problem-card animate-fade-up delay-3">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/>
+                        </svg>
+                    </div>
+                    <h3>Drawdown Incontrollati</h3>
+                    <p>Senza una gestione del rischio scientifica, basta un'operazione sbagliata per azzerare settimane di guadagni. O peggio.</p>
+                </div>
+                <div class="problem-card animate-fade-up delay-4">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Emozioni Che Sabotano</h3>
+                    <p>Paura, avidità, revenge trading. Sai che non dovresti, eppure continui a fare gli stessi errori emotivi. Il nemico sei tu stesso.</p>
+                </div>
+            </div>
+            <div class="transition-text animate-fade-up">
+                <p>Se ti riconosci in almeno uno di questi problemi, sappi che non è colpa tua.</p>
+                <p class="highlight">Esiste un approccio completamente diverso...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LA SOLUZIONE ========== -->
+    <section class="solution-section" id="chi-siamo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-fade-up">La Soluzione</span>
+                <h2 class="section-title animate-fade-up delay-1">
+                    Trading <span class="text-gold">Senza Emozioni</span>.<br>
+                    Solo Matematica Pura.
+                </h2>
+            </div>
+            <div class="solution-content">
+                <div class="solution-text animate-fade-right">
+                    <div class="solution-feature">
+                        <div class="feature-number">01</div>
+                        <div class="feature-content">
+                            <h3>Team di Matematici e Quant</h3>
+                            <p>La nostra strategia è stata sviluppata da un team di matematici, fisici e quantitative analysts provenienti dalle migliori istituzioni finanziarie europee.</p>
+                        </div>
+                    </div>
+                    <div class="solution-feature">
+                        <div class="feature-number">02</div>
+                        <div class="feature-content">
+                            <h3>€200+ Milioni in Gestione</h3>
+                            <p>Lo stesso algoritmo è attualmente utilizzato per gestire oltre 200 milioni di euro in vari fondi istituzionali. Non è teoria: è pratica quotidiana.</p>
+                        </div>
+                    </div>
+                    <div class="solution-feature">
+                        <div class="feature-number">03</div>
+                        <div class="feature-content">
+                            <h3>Audit Indipendente Certificato</h3>
+                            <p>I nostri risultati sono verificati da società di audit indipendenti. Trasparenza totale, nessun numero gonfiato.</p>
+                        </div>
+                    </div>
+                    <div class="solution-feature">
+                        <div class="feature-number">04</div>
+                        <div class="feature-content">
+                            <h3>Ora Accessibile al Retail</h3>
+                            <p>Per la prima volta, questa tecnologia istituzionale è disponibile per trader e investitori privati sul mercato Forex.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="solution-visual animate-fade-left">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2015</div>
+                            <div class="timeline-content">
+                                <h4>Nascita dell'Algoritmo</h4>
+                                <p>Primi test su dati storici con risultati promettenti</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2017</div>
+                            <div class="timeline-content">
+                                <h4>Primo Fondo Istituzionale</h4>
+                                <p>Adozione da parte del primo hedge fund europeo</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2019</div>
+                            <div class="timeline-content">
+                                <h4>€100M Milestone</h4>
+                                <p>Superati i 100 milioni di euro in gestione</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2022</div>
+                            <div class="timeline-content">
+                                <h4>Lancio Retail</h4>
+                                <p>Apertura al mercato dei trader privati</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-year">2024</div>
+                            <div class="timeline-content">
+                                <h4>€200M+ Gestiti</h4>
+                                <p>Crescita continua e risultati confermati</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="founder-quote animate-fade-up">
+                <blockquote>
+                    <p>"Il mercato non è un casinò. È un sistema complesso che segue leggi matematiche precise. Chi le conosce, vince. Chi gioca d'istinto, perde."</p>
+                    <cite>
+                        <span class="cite-name">Dr. Marco Ferretti</span>
+                        <span class="cite-role">Fondatore & Chief Quantitative Officer</span>
+                    </cite>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COME FUNZIONA ========== -->
+    <section class="how-it-works" id="come-funziona">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-fade-up">Processo</span>
+                <h2 class="section-title animate-fade-up delay-1">
+                    Come Funziona in <span class="text-gold">3 Semplici Step</span>
+                </h2>
+                <p class="section-subtitle animate-fade-up delay-2">
+                    Nessuna competenza tecnica richiesta. Ti guidiamo in ogni passaggio.
+                </p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card animate-fade-up delay-1">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Scegli il Tuo Profilo</h3>
+                    <p>Seleziona il livello di rischio più adatto ai tuoi obiettivi: Conservative, Balanced o Aggressive. Ogni profilo ha parametri ottimizzati specifici.</p>
+                </div>
+                <div class="step-connector animate-fade-up delay-2">
+                    <svg viewBox="0 0 100 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M0 12h90m0 0l-8-8m8 8l-8 8" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+                <div class="step-card animate-fade-up delay-2">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                        </svg>
+                    </div>
+                    <h3>Collega il Software</h3>
+                    <p>Connetti il nostro algoritmo al tuo broker MT4/MT5 in pochi click. Il nostro team ti assiste nel setup completo, anche da remoto.</p>
+                </div>
+                <div class="step-connector animate-fade-up delay-3">
+                    <svg viewBox="0 0 100 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M0 12h90m0 0l-8-8m8 8l-8 8" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+                <div class="step-card animate-fade-up delay-3">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Il Sistema Opera</h3>
+                    <p>L'algoritmo lavora 24 ore su 24, 5 giorni su 7. Analizza, decide, esegue. Tu ricevi report e monitori i risultati quando vuoi.</p>
+                </div>
+            </div>
+            <div class="how-diagram animate-fade-up">
+                <div class="diagram-card">
+                    <div class="diagram-header">
+                        <h4>Architettura del Sistema</h4>
+                    </div>
+                    <div class="diagram-content">
+                        <div class="diagram-flow">
+                            <div class="diagram-node">
+                                <span class="node-icon">📊</span>
+                                <span class="node-label">Dati di Mercato Real-Time</span>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-node highlight">
+                                <span class="node-icon">🧮</span>
+                                <span class="node-label">Algoritmo FM</span>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-node">
+                                <span class="node-icon">⚡</span>
+                                <span class="node-label">Esecuzione Automatica</span>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-node">
+                                <span class="node-icon">💰</span>
+                                <span class="node-label">Il Tuo Conto</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box animate-fade-up">
+                <div class="highlight-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                </div>
+                <p><strong>Zero emozioni. Solo matematica.</strong> L'algoritmo non ha paura, non ha avidità, non fa revenge trading. Esegue e basta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING SECTION ========== -->
+    <section class="pricing-section" id="software">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-fade-up">I Nostri Software</span>
+                <h2 class="section-title animate-fade-up delay-1">
+                    Scegli il Piano <span class="text-gold">Perfetto per Te</span>
+                </h2>
+                <p class="section-subtitle animate-fade-up delay-2">
+                    Tre profili di rischio, una sola filosofia: performance costante e controllata.
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <!-- CONSERVATIVE PLAN -->
+                <div class="pricing-card animate-fade-up delay-1">
+                    <div class="pricing-header">
+                        <span class="pricing-label">Entry Level</span>
+                        <h3 class="pricing-name">Conservative</h3>
+                        <p class="pricing-description">Per chi vuole proteggere il capitale con rendimenti stabili</p>
+                    </div>
+                    <div class="pricing-targets">
+                        <div class="target-item">
+                            <span class="target-label">Rendimento Target</span>
+                            <span class="target-value">0-3% <small>/mese</small></span>
+                        </div>
+                        <div class="target-item">
+                            <span class="target-label">Max Drawdown</span>
+                            <span class="target-value">4-5%</span>
+                        </div>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-amount contact-price">Contattaci</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Accesso completo al software
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Setup assistito guidato
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Supporto email standard
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Report mensili performance
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            1 Indicatore TradingView
+                        </li>
+                        <li class="feature-excluded">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Sala segnali
+                        </li>
+                        <li class="feature-excluded">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Videocorsi avanzati
+                        </li>
+                    </ul>
+                    <a href="#contatti" class="btn btn-outline btn-block">Inizia Ora</a>
+                </div>
+
+                <!-- BALANCED PLAN - BEST SELLER -->
+                <div class="pricing-card featured animate-fade-up delay-2">
+                    <div class="pricing-badge">Più Scelto</div>
+                    <div class="pricing-header">
+                        <span class="pricing-label">Best Seller</span>
+                        <h3 class="pricing-name">Balanced</h3>
+                        <p class="pricing-description">Il perfetto equilibrio tra rischio e rendimento</p>
+                    </div>
+                    <div class="pricing-targets">
+                        <div class="target-item">
+                            <span class="target-label">Rendimento Target</span>
+                            <span class="target-value">4-6% <small>/mese</small></span>
+                        </div>
+                        <div class="target-item">
+                            <span class="target-label">Max Drawdown</span>
+                            <span class="target-value">8-10%</span>
+                        </div>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-amount contact-price">Contattaci</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <strong>Tutto di Conservative +</strong>
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Supporto prioritario WhatsApp
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Webinar formativi mensili
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Accesso Sala Segnali
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            3 Indicatori TradingView Premium
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Videocorsi Base + Intermedio
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Sala Analisi Fondamentale
+                        </li>
+                    </ul>
+                    <a href="#contatti" class="btn btn-primary btn-block">Scegli Balanced</a>
+                </div>
+
+                <!-- AGGRESSIVE PLAN -->
+                <div class="pricing-card animate-fade-up delay-3">
+                    <div class="pricing-header">
+                        <span class="pricing-label">Performance</span>
+                        <h3 class="pricing-name">Aggressive</h3>
+                        <p class="pricing-description">Per chi punta alla massima performance</p>
+                    </div>
+                    <div class="pricing-targets">
+                        <div class="target-item">
+                            <span class="target-label">Rendimento Target</span>
+                            <span class="target-value">7-9% <small>/mese</small></span>
+                        </div>
+                        <div class="target-item">
+                            <span class="target-label">Max Drawdown</span>
+                            <span class="target-value">12-15%</span>
+                        </div>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-amount contact-price">Contattaci</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <strong>Tutto di Balanced +</strong>
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Account Manager Dedicato
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Setup 100% personalizzato
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Accesso Community VIP Telegram
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Call 1-to-1 mensile con analista
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Tutti gli Indicatori TradingView (5+)
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Videocorsi Completi (20+ ore)
+                        </li>
+                        <li class="feature-included">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Accesso anticipato servizi in prelancio
+                        </li>
+                    </ul>
+                    <a href="#contatti" class="btn btn-outline btn-block">Vai All-In</a>
+                </div>
+            </div>
+            <div class="pricing-footer animate-fade-up">
+                <div class="guarantee-badges">
+                    <div class="guarantee-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span>14 giorni soddisfatti o rimborsati</span>
+                    </div>
+                    <div class="guarantee-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Setup assistito incluso</span>
+                    </div>
+                    <div class="guarantee-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                        <span>Compatibile MT4 / MT5</span>
+                    </div>
+                </div>
+                <p class="pricing-disclaimer">
+                    * I rendimenti indicati sono target basati su performance storiche e non costituiscono garanzia di risultati futuri.
+                    Il trading comporta rischi significativi. Leggi il <a href="#risk-disclosure">Risk Disclosure</a> completo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RISULTATI E TRACK RECORD ========== -->
+    <section class="results-section" id="risultati">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-fade-up">Track Record</span>
+                <h2 class="section-title animate-fade-up delay-1">
+                    I Numeri <span class="text-gold">Parlano Chiaro</span>
+                </h2>
+                <p class="section-subtitle animate-fade-up delay-2">
+                    Risultati verificati e auditati. Nessun numero gonfiato, solo dati reali.
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-up delay-1">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value" data-target="87">0</div>
+                    <div class="stat-suffix">%</div>
+                    <div class="stat-label">Mesi Positivi</div>
+                    <div class="stat-description">Negli ultimi 5 anni di operatività</div>
+                </div>
+                <div class="stat-card animate-fade-up delay-2">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">+200</div>
+                    <div class="stat-suffix">M€</div>
+                    <div class="stat-label">Capitale in Gestione</div>
+                    <div class="stat-description">Tra clienti retail e istituzionali</div>
+                </div>
+                <div class="stat-card animate-fade-up delay-3">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value" data-target="4.2">0</div>
+                    <div class="stat-suffix">%</div>
+                    <div class="stat-label">Rendimento Medio Mensile</div>
+                    <div class="stat-description">Media ponderata tutti i profili</div>
+                </div>
+                <div class="stat-card animate-fade-up delay-4">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value" data-target="8.7">0</div>
+                    <div class="stat-suffix">%</div>
+                    <div class="stat-label">Max Drawdown Storico</div>
+                    <div class="stat-description">Profilo Balanced dal 2019</div>
+                </div>
+            </div>
+            <div class="chart-section animate-fade-up">
+                <div class="chart-header">
+                    <h3>Performance Cumulativa - Profilo Balanced</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-color balanced"></span> FM Balanced</span>
+                        <span class="legend-item"><span class="legend-color benchmark"></span> Benchmark (S&P 500)</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <p class="chart-note">
+                    * Performance nette, al netto di spread e commissioni. Dati aggiornati al 31/12/2024.
+                </p>
+            </div>
+            <!-- MYFXBOOK STYLE RETURNS WIDGET -->
+            <div class="myfxbook-widget animate-fade-up" id="myfxbook-widget">
+                <div class="widget-header">
+                    <h3>Rendimenti Mensili Verificati</h3>
+                    <div class="widget-controls">
+                        <div class="control-group">
+                            <label for="strategy-select">Strategia</label>
+                            <div class="custom-select">
+                                <select id="strategy-select">
+                                    <option value="conservative" selected>Conservative</option>
+                                    <option value="balanced">Balanced</option>
+                                    <option value="aggressive">Aggressive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label for="year-select">Anno</label>
+                            <div class="custom-select">
+                                <select id="year-select">
+                                    <option value="2024" selected>2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-strategy-info">
+                    <div class="strategy-badge" id="strategy-badge">
+                        <span class="badge-icon">🛡️</span>
+                        <span class="badge-name">Conservative</span>
+                    </div>
+                    <div class="strategy-targets" id="strategy-targets">
+                        <span class="target-tag">Target: 0-3%/mese</span>
+                        <span class="target-tag">Max DD: 4-5%</span>
+                    </div>
+                </div>
+
+                <div class="widget-table-wrapper">
+                    <table class="myfxbook-table" id="returns-table">
+                        <thead>
+                            <tr>
+                                <th>Anno</th>
+                                <th>Gen</th>
+                                <th>Feb</th>
+                                <th>Mar</th>
+                                <th>Apr</th>
+                                <th>Mag</th>
+                                <th>Giu</th>
+                                <th>Lug</th>
+                                <th>Ago</th>
+                                <th>Set</th>
+                                <th>Ott</th>
+                                <th>Nov</th>
+                                <th>Dic</th>
+                                <th class="total-col">Totale</th>
+                            </tr>
+                        </thead>
+                        <tbody id="returns-tbody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="widget-stats" id="widget-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Rendimento YTD</span>
+                        <span class="stat-value positive" id="stat-ytd">+18.4%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Mesi Positivi</span>
+                        <span class="stat-value" id="stat-positive">10/12</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Miglior Mese</span>
+                        <span class="stat-value positive" id="stat-best">+3.1%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Peggior Mese</span>
+                        <span class="stat-value negative" id="stat-worst">-0.8%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Max Drawdown</span>
+                        <span class="stat-value negative" id="stat-dd">-1.9%</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Media Mensile</span>
+                        <span class="stat-value positive" id="stat-avg">+1.53%</span>
+                    </div>
+                </div>
+
+                <div class="widget-footer">
+                    <div class="verification-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span>Risultati verificati da audit indipendente</span>
+                    </div>
+                    <p class="widget-disclaimer">* I rendimenti passati non sono indicativi di risultati futuri. Dati aggiornati al 31/12/2024.</p>
+                </div>
+            </div>
+            <p class="results-disclaimer animate-fade-up">
+                <strong>Disclaimer:</strong> I rendimenti passati non sono indicativi di risultati futuri. Il trading sul mercato Forex comporta un elevato livello di rischio e potrebbe non essere adatto a tutti gli investitori.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== FAQ SECTION ========== -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-fade-up">FAQ</span>
+                <h2 class="section-title animate-fade-up delay-1">
+                    Domande <span class="text-gold">Frequenti</span>
+                </h2>
+            </div>
+            <div class="faq-accordion">
+                <div class="faq-item animate-fade-up delay-1">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Quanto capitale minimo serve per iniziare?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Consigliamo un capitale minimo di €5.000 per il profilo Conservative, €10.000 per Balanced e €20.000 per Aggressive.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-fade-up delay-2">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Funziona con qualsiasi broker?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Il software è compatibile con tutti i broker che supportano MetaTrader 4 o MetaTrader 5.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-fade-up delay-3">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Devo stare davanti al PC tutto il giorno?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Assolutamente no. Una volta configurato, il sistema opera in completa autonomia 24/5.</p>
+                    </div>
+                </div>
+                <div class="faq-item animate-fade-up delay-4">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>I rendimenti sono garantiti?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>No, e diffida di chiunque garantisca rendimenti nel trading.</strong> I target sono basati su performance storiche verificate, ma i mercati sono imprevedibili.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-cta animate-fade-up">
+                <p>Hai altre domande? Siamo qui per aiutarti.</p>
+                <a href="#contatti" class="btn btn-primary">Contattaci</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SEZIONE CONTATTI ========== -->
+    <section class="contact-section" id="contatti">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-fade-up">Contattaci</span>
+                <h2 class="section-title animate-fade-up delay-1">
+                    Inizia il Tuo Percorso <span class="text-gold">Oggi</span>
+                </h2>
+                <p class="section-subtitle animate-fade-up delay-2">
+                    Compila il form per una consulenza gratuita e senza impegno.
+                </p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form-wrapper animate-fade-right">
+                    <form class="contact-form" id="contact-form" action="#" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required placeholder="Mario Rossi">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="mario@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telefono">Telefono *</label>
+                                <input type="tel" id="telefono" name="telefono" required placeholder="+39 333 1234567">
+                            </div>
+                            <div class="form-group">
+                                <label for="capitale">Capitale Disponibile</label>
+                                <select id="capitale" name="capitale">
+                                    <option value="">Seleziona...</option>
+                                    <option value="<10k">Meno di €10.000</option>
+                                    <option value="10-50k">€10.000 - €50.000</option>
+                                    <option value="50-100k">€50.000 - €100.000</option>
+                                    <option value=">100k">Oltre €100.000</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="messaggio">Messaggio (opzionale)</label>
+                            <textarea id="messaggio" name="messaggio" rows="4" placeholder="Raccontaci i tuoi obiettivi o facci una domanda..."></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy">Accetto la <a href="#">Privacy Policy</a> e autorizzo il trattamento dei miei dati *</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <span>Richiedi Consulenza Gratuita</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                        <p class="form-note">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            I tuoi dati sono al sicuro. Non condividiamo mai le tue informazioni.
+                        </p>
+                    </form>
+                </div>
+                <div class="contact-info animate-fade-left">
+                    <div class="info-card">
+                        <h3>Contatti Diretti</h3>
+                        <div class="info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <div>
+                                <span class="info-label">Email</span>
+                                <a href="mailto:info@valiorcapital.com">info@valiorcapital.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Orari Assistenza</h3>
+                        <div class="hours-list">
+                            <div class="hours-item">
+                                <span>Lunedì - Venerdì</span>
+                                <span>9:00 - 18:00</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Sabato</span>
+                                <span>10:00 - 14:00</span>
+                            </div>
+                        </div>
+                        <p class="hours-note">Supporto email attivo 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-disclaimer">
+                <h4>Avvertenza sui Rischi</h4>
+                <p>
+                    Il trading sul mercato Forex e CFD comporta un elevato livello di rischio e potrebbe non essere adatto a tutti gli investitori.
+                    L'alto grado di leva finanziaria può giocare sia a favore che contro di te. Prima di decidere di fare trading,
+                    dovresti considerare attentamente i tuoi obiettivi di investimento, il livello di esperienza e la propensione al rischio.
+                    I rendimenti passati non sono indicativi di risultati futuri.
+                </p>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2024 Valior Capital SLP - Finanza Matematica. Tutti i diritti riservati.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== VALIOR FOOTER BAR ========== -->
+    <footer class="footer-valior">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo-icon">
+                        <span class="footer-logo-v">V</span>
+                    </div>
+                    <span class="footer-text">Un servizio di <a href="index.html">Valior Capital</a></span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#servizi">Altri Servizi</a>
+                    <a href="index.html#contatti">Contatti</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="finanza-matematica.js"></script>
+    <script>
+        // Valior header scroll effect
+        const headerValior = document.getElementById('header-valior');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                headerValior.classList.add('scrolled');
+            } else {
+                headerValior.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle for Valior header
+        const mobileToggleV = document.getElementById('mobile-toggle-v');
+        if (mobileToggleV) {
+            mobileToggleV.addEventListener('click', function() {
+                const navValior = document.querySelector('.nav-valior');
+                if (navValior) {
+                    navValior.style.display = navValior.style.display === 'flex' ? 'none' : 'flex';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
